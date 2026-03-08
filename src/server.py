@@ -1457,6 +1457,7 @@ def build_mcp(engine: ContextEngine) -> FastMCP:
             gemini_timeout_seconds=engine.gemini_timeout_seconds,
             gemini_status=engine.reranker.status(force=True),
         )
+        payload["server_home"] = str(engine.server_home)
         payload["index_db"] = {
             "path": str(engine.indexer.db_path),
             "fallback_reason": engine._index_db_fallback_reason,
