@@ -13,6 +13,7 @@ def run(
 ) -> dict:
     stats = indexer.stats()
     return {
+        "workspace_root": str(indexer.workspace_root),
         "roots": stats["roots"],
         "last_scan": stats["last_scan"],
         "files_indexed": stats["files_indexed"],

@@ -13,7 +13,8 @@ if [[ ! -x "${PYTHON_BIN}" ]]; then
 fi
 
 if [[ -z "${GEMINI_CONTEXT_WORKSPACE_ROOT:-}" ]]; then
-  for candidate in "${MCP_WORKSPACE_ROOT:-}" "${CODEX_WORKSPACE_ROOT:-}" "${CLAUDE_PROJECT_DIR:-}" "${CALLER_CWD}"; do
+  # Prefer host-specific workspace roots over generic MCP launch context.
+  for candidate in "${CODEX_WORKSPACE_ROOT:-}" "${MCP_WORKSPACE_ROOT:-}" "${CLAUDE_PROJECT_DIR:-}" "${CALLER_CWD}"; do
     if [[ -n "${candidate}" && "${candidate}" != "/" ]]; then
       export GEMINI_CONTEXT_WORKSPACE_ROOT="${candidate}"
       break
